@@ -9,16 +9,12 @@ class displayDOM {
     showProjectList(projectList) {
         this.clearProjects();
 
-        const list = document.createElement("ul");
-
         projectList.projectList.forEach(project => {
-            const li = document.createElement("li");
-            li.textContent = project.name;
+            const projectBtn = document.createElement("button");
+            projectBtn.textContent = project.name;
 
-            list.appendChild(li);
+            this._projects.appendChild(projectBtn);
         });
-
-        this._projects.appendChild(list);
     }
 
     showProject(project) {
@@ -59,6 +55,14 @@ class displayDOM {
         done.className = "tododone";
         done.type = "checkbox";
 
+        const editBtn = document.createElement("button");
+        editBtn.className = "editBtn";
+        editBtn.textContent = "edit";
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "removeBtn";
+        removeBtn.textContent = "X";
+
         const expandBtn = document.createElement("button");
         expandBtn.className = "expandBtn";
         expandBtn.textContent = "expand";
@@ -88,6 +92,8 @@ class displayDOM {
         todoDiv.appendChild(priority);
         todoDiv.appendChild(notes);
         todoDiv.appendChild(done);
+        todoDiv.appendChild(editBtn);
+        todoDiv.appendChild(removeBtn);
         todoDiv.appendChild(expandBtn);
         todoDiv.appendChild(contractBtn);
 

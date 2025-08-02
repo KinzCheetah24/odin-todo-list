@@ -3,6 +3,7 @@ export {ProjectList, Project};
 class ProjectList {
     constructor() {
         this._projectList = [];
+        this._projectList.push(new Project("Default Project"));
     }
 
     addProject(project) {
@@ -26,6 +27,11 @@ class Project {
 
     addTodo(todo) {
         this._todos.push(todo);
+    }
+
+    removeTodo(todo) {
+        const index = this._todos.findIndex(t => t === todo);
+        this._todos.splice(index, 1);
     }
 
     get name() {
