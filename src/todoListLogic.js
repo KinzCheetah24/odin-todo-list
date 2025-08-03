@@ -1,14 +1,15 @@
 import {ProjectList, Project} from "./project.js";
 import {Todo} from "./todo-item.js";
 import {displayDOM} from "./displayDOM.js";
+import {loadLocalStorage, saveLocalStorage} from "./localStorageLogic.js";
 
 export {todoListLogic};
 
 class todoListLogic {
     constructor() {
         this._dom = new displayDOM();
-        this._projects = new ProjectList();
-        this._currentProject = this._projects._projectList[0];
+        this._projects;
+        this._currentProject;
 
         this._projectDialog = document.querySelector(".projectDialog");
         this._projectForm = document.querySelector(".projectForm");
@@ -20,8 +21,20 @@ class todoListLogic {
     }
 
     init() {
+        if(localStorage.getItem("Projects")) {
+            this._projects = loadLocalStorage();
+        } else {
+            this._projects = new ProjectList();
+            this._projects.addProject(new Project("Default Project"));
+        }
+
+        this._currentProject = this._projects.projectList[0];
+
         this._dom.showProjectList(this._projects);
         this._dom.showProject(this._currentProject);
+
+        this.addTodoListeners();
+        this.checkCurrentProject();
 
         this.addProject();
         this.addTodo();
@@ -43,6 +56,7 @@ class todoListLogic {
 
             this._projects.addProject(new Project(name));
             this._currentProject = this._projects.projectList[this._projects.projectList.length - 1];
+            saveLocalStorage(this._projects);
 
             this._dom.showProjectList(this._projects);
             this._dom.showProject(this._currentProject);
@@ -73,6 +87,7 @@ class todoListLogic {
             const notes = document.getElementById("notes").value;
 
             this._currentProject.addTodo(new Todo(title, description, dueDate, priority, notes));
+            saveLocalStorage(this._projects);
 
             this._dom.showProject(this._currentProject);
 
@@ -81,8 +96,6 @@ class todoListLogic {
             this._todoDialog.close();
             this._todoForm.reset();
         });
-
-        this._dom.showProjectList(this._projects);
     }
 
     checkCurrentProject() {
@@ -132,8 +145,10 @@ class todoListLogic {
                 const todoTitle = projectContent.children[i].querySelector(".todoTitle").textContent;
                 const todo = this._currentProject.todos.find(todo => todo.title === todoTitle);
                 this._currentProject.removeTodo(todo);
+                saveLocalStorage(this._projects);
 
                 this._dom.showProject(this._currentProject);
+                this.addTodoListeners();
             });
         }
     }

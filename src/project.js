@@ -3,7 +3,6 @@ export {ProjectList, Project};
 class ProjectList {
     constructor() {
         this._projectList = [];
-        this._projectList.push(new Project("Default Project"));
     }
 
     addProject(project) {
