@@ -29,35 +29,34 @@ class displayDOM {
         const todoDiv = document.createElement("div");
         todoDiv.className = "todo";
 
+        const todoBtnsDiv = document.createElement("div");
+        todoBtnsDiv.className = "todoBtns";
+
         const title = document.createElement("p");
         title.className = "todoTitle";
         title.textContent = todo.title;
 
         const description = document.createElement("p");
-        description.className = "tododescription";
+        description.className = "todoDescription";
         description.textContent = "Description: " + todo.description;
         description.classList.add("notShow");
 
         const dueDate = document.createElement("p");
-        dueDate.className = "tododueDate";
+        dueDate.className = "todoDueDate";
         dueDate.textContent = "Due: " + todo.dueDate;
 
         const priority = document.createElement("p");
-        priority.className = "todopriority";
+        priority.className = "todoPriority";
         priority.innerHTML = "Priority level: " + todo.priority;
 
         const notes = document.createElement("p");
-        notes.className = "todonotes";
+        notes.className = "todoNotes";
         notes.textContent = "Notes: " + todo.notes;
         notes.classList.add("notShow");
 
         const done = document.createElement("input");
-        done.className = "tododone";
+        done.className = "todoDone";
         done.type = "checkbox";
-
-        const editBtn = document.createElement("button");
-        editBtn.className = "editBtn";
-        editBtn.textContent = "edit";
 
         const removeBtn = document.createElement("button");
         removeBtn.className = "removeBtn";
@@ -65,7 +64,7 @@ class displayDOM {
 
         const expandBtn = document.createElement("button");
         expandBtn.className = "expandBtn";
-        expandBtn.textContent = "expand";
+        expandBtn.textContent = "↓";
 
         expandBtn.addEventListener("click", () => {
             description.classList.remove("notShow");
@@ -76,7 +75,7 @@ class displayDOM {
 
         const contractBtn = document.createElement("button");
         contractBtn.className = "contractBtn";
-        contractBtn.textContent = "contract";
+        contractBtn.textContent = "↑";
         contractBtn.classList.add("notShow");
 
         contractBtn.addEventListener("click", () => {
@@ -86,16 +85,25 @@ class displayDOM {
             contractBtn.classList.add("notShow");
         });
 
+        if(todo.done) {
+            title.classList.add("lineThrough");
+            done.checked = true;
+        } else {
+            title.classList.remove("lineThrough");
+            done.checked = false;
+        }
+        
+        todoBtnsDiv.appendChild(expandBtn);
+        todoBtnsDiv.appendChild(contractBtn);
+        todoBtnsDiv.appendChild(removeBtn);
+
         todoDiv.appendChild(title);
         todoDiv.appendChild(description);
         todoDiv.appendChild(dueDate);
         todoDiv.appendChild(priority);
         todoDiv.appendChild(notes);
         todoDiv.appendChild(done);
-        todoDiv.appendChild(editBtn);
-        todoDiv.appendChild(removeBtn);
-        todoDiv.appendChild(expandBtn);
-        todoDiv.appendChild(contractBtn);
+        todoDiv.appendChild(todoBtnsDiv);
 
         this._projectContent.appendChild(todoDiv);
     }

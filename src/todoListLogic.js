@@ -76,7 +76,7 @@ class todoListLogic {
 
             this._dom.showProject(this._currentProject);
 
-            this.addRemoveTodosListeners();
+            this.addTodoListeners();
 
             this._todoDialog.close();
             this._todoForm.reset();
@@ -93,7 +93,32 @@ class todoListLogic {
                 this._currentProject = this._projects.projectList.find(project => project.name === projectsDiv.children[i].textContent);
                 this._dom.showProject(this._currentProject);
 
-                this.addRemoveTodosListeners();
+                this.addTodoListeners();
+            });
+        }
+    }
+
+    addTodoListeners() {
+        this.addCheckedTodosListeners();
+        this.addRemoveTodosListeners();
+    }
+
+    addCheckedTodosListeners() {
+        const projectContent = document.querySelector(".project-content");
+
+        for(let i = 0 ; i < projectContent.children.length ; i++) {
+            const doneBtn = projectContent.children[i].querySelector(".todoDone");
+            doneBtn.addEventListener("click", () => {
+                const todoTitle = projectContent.children[i].querySelector(".todoTitle");
+                const todo = this._currentProject.todos.find(todo => todo.title === todoTitle.textContent);
+                
+                if(doneBtn.checked === true) {
+                    todoTitle.classList.add("lineThrough");
+                    todo.done = true;
+                } else {
+                    todoTitle.classList.remove("lineThrough");
+                    todo.done = false;
+                }
             });
         }
     }
@@ -104,10 +129,8 @@ class todoListLogic {
         for(let i = 0 ; i < projectContent.children.length ; i++) {
             const removeBtn = projectContent.children[i].querySelector(".removeBtn");
             removeBtn.addEventListener("click", () => {
-                const todoName = projectContent.children[i].querySelector(".todoTitle").textContent;
-                const todo = this._currentProject.todos.find(todo => todo.title === todoName);
-                console.log(todoName);
-                console.log(todo);
+                const todoTitle = projectContent.children[i].querySelector(".todoTitle").textContent;
+                const todo = this._currentProject.todos.find(todo => todo.title === todoTitle);
                 this._currentProject.removeTodo(todo);
 
                 this._dom.showProject(this._currentProject);

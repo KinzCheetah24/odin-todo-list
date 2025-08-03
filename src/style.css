@@ -20,7 +20,11 @@
     justify-content: center;
     align-items: center;
 
-    background-color: aquamarine;
+    background-color: grey;
+    
+    box-shadow: 0px 1px 5px grey;
+
+    z-index: 2;
 }
 
 .content .projects-div {
@@ -32,7 +36,11 @@
 
     gap: 20px;
 
-    background-color: blue;
+    background-color: lightgrey;
+
+    box-shadow: 0px 1px 5px grey;
+
+    z-index: 1;
 }
 
 .content .projects-div .add-new-project {
@@ -45,7 +53,29 @@
 
     gap: 10px;
 
-    border-bottom: 1px solid black;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.5);
+}
+
+.content .projects-div .add-new-project p {
+    font-size: 1.3rem;
+
+    font-weight: 400;
+}
+
+.content .projects-div .add-new-project .addProjectBtn {
+    height: 20px;
+    width: 20px;
+
+    background-color: transparent;
+
+    border: 1px solid black;
+
+    border-radius: 5px;
+}
+
+.content .projects-div .add-new-project .addProjectBtn:hover {
+    color: white;
+    background-color: grey;
 }
 
 .content .projects-div .projects {
@@ -55,13 +85,26 @@
     gap: 10px;
 }
 
+.content .projects-div .projects button {
+    height: 50px;
+    width: 200px;
+
+    font-size: 1.1rem;
+
+    background-color: transparent;
+
+    border: none;
+}
+
+.content .projects-div .projects button:hover {
+    color: white;
+}
+
 .content .project-content-div {
     display: flex;
     flex-direction: column;
 
     justify-content: start;
-
-    background-color: blueviolet;
 }
 
 .content .project-content-div .add-new-todo {
@@ -76,24 +119,188 @@
     margin-left: 20px;
 }
 
+.content .project-content-div .add-new-todo p {
+    font-size: 1.3rem;
+
+    font-weight: 400;
+}
+
+.content .project-content-div .add-new-todo .addTodoBtn {
+    height: 20px;
+    width: 20px;
+
+    background-color: transparent;
+
+    border: 1px solid black;
+
+    border-radius: 5px;
+}
+
+.content .project-content-div .add-new-todo .addTodoBtn:hover {
+    color: white;
+    background-color: lightgrey;
+}
+
 .content .project-content-div .project-content {
     display: grid;
 
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
 
     gap: 50px;
+
+    margin-top: 15px;
 }
 
 .content .project-content-div .project-content .todo {
-    height: 100px;
-    width: 400px;
+    width: 300px;
 
     justify-self: center;
     align-self: center;
 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+
+    gap: 10px;
+
     background-color: white;
+
+    border: 1px solid black;
+
+    border-radius: 10px;
+}
+
+.todo > * {
+    margin-left: 10px;
+}
+
+.todo .todoTitle {
+    padding-top: 10px;
+
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.todo .todoBtns {
+    width: calc(300px - 10px);
+
+    margin-left: 0;
+
+    padding-bottom: 10px;
+
+    display: flex;
+    justify-content: end;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.todo .todoBtns > button {
+    padding: 3px;
+
+    font-size: 1rem;
+    font-weight: 400;
+
+    background-color: transparent;
+
+    border: 1px solid black;
+
+    border-radius: 5px;
+
+}
+
+.todo .todoBtns > button:hover {
+    color: white;
+    background-color: grey;
 }
 
 .notShow {
     display: none;
+}
+
+.lineThrough {
+    text-decoration: line-through;
+}
+
+.projectDialog {
+    justify-self: center;
+    align-self: center;
+
+    padding: 30px;
+
+    border-radius: 10px;
+}
+
+.projectDialog .projectDialogContent {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.projectDialog .projectDialogContent h1 {
+    text-align: center;
+}
+
+.projectDialog .projectDialogContent .projectForm {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+    
+    gap: 10px;
+}
+
+.projectDialog .projectDialogContent .projectForm button {
+    width: 50%;
+
+    margin-top: 20px;
+}
+
+.todoDialog {
+    justify-self: center;
+    align-self: center;
+
+    padding: 30px;
+
+    border-radius: 10px;
+}
+
+.todoDialog .todoDialogContent {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.todoDialog .todoDialogContent div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.todoDialog .todoDialogContent h1 {
+    text-align: center;
+}
+
+.todoDialog .todoDialogContent .todoForm {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: start;
+    
+    gap: 10px;
+}
+
+.todoDialog .todoDialogContent .todoForm button {
+    width: 50%;
+
+    align-self: center;
+
+    margin-top: 20px;
 }
